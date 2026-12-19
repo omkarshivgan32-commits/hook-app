@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hook</title>
+<meta name="theme-color" content="#2B3CFF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="top">
+    <span class="brand">Hook</span>
+    <span class="meta">for Spotify</span>
+    <span class="spacer"></span>
+    <button class="small" id="signout" hidden>Sign out</button>
+  </header>
+
+  <div id="msg" role="status"></div>
+
+  <section class="panel" id="setup" hidden>
+    <h2>Connect your Spotify app</h2>
+    <p>Spotify needs you to register this app once. It takes about two minutes and is free (the account that owns the app needs Spotify Premium).</p>
+    <ol>
+      <li>Open <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com/dashboard</a> and choose <b>Create app</b>.</li>
+      <li>Under <b>Redirect URIs</b>, add exactly this address, then save:
+        <div class="copybox"><code id="redirect"></code><button class="btn" id="copy">Copy</button></div>
+      </li>
+      <li>Tick <b>Web API</b> and create the app. Open its <b>Settings</b> and copy the <b>Client ID</b>.</li>
+      <li>Paste the Client ID here:</li>
+    </ol>
+    <form class="search" id="cform">
+      <input id="cid" placeholder="Client ID" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Spotify Client ID">
+      <button class="btn go" type="submit">Save</button>
+    </form>
+  </section>
+
+  <section class="panel" id="login" hidden>
+    <h2>Sign in</h2>
+    <p>Sign in with your Spotify account so Hook can search songs, control playback and save playlists. Your password is never shared with Hook.</p>
+    <div class="ctrls">
+      <button class="btn go" id="signin">Sign in with Spotify</button>
+      <button class="small" id="changeid">Change Client ID</button>
+    </div>
+  </section>
+
+  <div id="app" hidden>
+    <section class="panel" aria-label="Player">
+      <div class="now" id="now">Nothing playing</div>
+      <div class="hookinfo" id="hookinfo">Search for a song and press play.</div>
+      <div id="bar" role="slider" aria-label="Song position" tabindex="0"><div id="hl"></div><div id="ph"></div></div>
+      <div class="times"><span id="tcur">0:00</span><span id="tdur">0:00</span></div>
+      <div class="ctrls">
+        <button class="btn" id="prev">Previous</button>
+        <button class="btn go" id="pp">Play</button>
+        <button class="btn" id="next">Next</button>
+        <span class="spacer"></span>
+        <div class="seg" role="group" aria-label="Playback mode">
+          <button id="mBest" aria-pressed="true">Best part</button>
+          <button id="mFull" aria-pressed="false">Full song</button>
+        </div>
+        <div class="seg" role="group" aria-label="Best part length">
+          <button data-len="15" aria-pressed="false">15s</button>
+          <button data-len="20" aria-pressed="true">20s</button>
+          <button data-len="30" aria-pressed="false">30s</button>
+        </div>
+      </div>
+      <div class="ctrls">
+        <button class="btn" id="earlier">Start 5s earlier</button>
+        <button class="btn" id="later">Start 5s later</button>
+        <button class="btn" id="mark">Set best part here</button>
+      </div>
+      <p class="note">Hook starts with a rough guess of where the chorus is. Play the full song, tap “Set best part here” when the chorus begins, and Hook remembers it for that song.</p>
+    </section>
+
+    <section class="panel" aria-label="Library">
+      <form class="search" id="sform"><input id="q" placeholder="Search a song, for example Shape of You" aria-label="Search songs" maxlength="120"><button class="btn go" type="submit">Search</button></form>
+      <div class="tabs" id="tabs"></div>
+      <div class="newpl">
+        <input id="plname" placeholder="New playlist name" maxlength="40" aria-label="New playlist name">
+        <button class="btn" id="plmake">Create playlist</button>
+      </div>
+      <div id="list"></div>
+    </section>
+  </div>
+  <p class="note">Music and data from Spotify. Songs play in your Spotify app or on another Spotify device.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
